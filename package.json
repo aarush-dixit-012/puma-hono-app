@@ -8,6 +8,8 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.4",
+    "@neon/ai-sdk-provider": "^1.9.2",
+    "ai": "^7.1.10",
     "hono": "^5.0.0"
   },
   "devDependencies": {
