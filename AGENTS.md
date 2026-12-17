@@ -18,3 +18,7 @@ The app is not at the default path, so pass `src/app.ts` to every command: `npx 
 ## Docs
 
 Fetch https://hono.dev/llms.txt to find the page, then fetch it with the `Accept: text/markdown` header, for example `curl -H "Accept: text/markdown" https://hono.dev/docs/guides/best-practices`.
+
+## Telegram Bot API
+
+The official Bot API reference is stored at `docs/telegram-bot-api.md` (Bot API 10.5, November 22, 2026; fetched 2026-12-17). Read that file for methods, types, and updates instead of fetching https://core.telegram.org/bots/api, which does not allow automated scraping. A machine-readable spec is available at https://raw.githubusercontent.com/PaulSonOfLars/telegram-bot-api-spec/main/api.json.
