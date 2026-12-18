@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
-import { generateReply } from './ai/index.js'
+import { tasks } from '@trigger.dev/sdk'
+import type { generateTextTask } from './trigger/generate-text.js'
 
 type TelegramUpdate = {
   update_id: number
@@ -23,12 +24,6 @@ app.post('/telegram/webhook', async (c) => {
     return c.text('Unauthorized', 401)
   }
 
-  const token = process.env.TELEGRAM_BOT_TOKEN
-  if (!token) {
-    console.error('TELEGRAM_BOT_TOKEN is not set')
-    return c.text('Bot token is not configured', 500)
-  }
-
   let update: TelegramUpdate
   try {
     update = await c.req.json<TelegramUpdate>()
@@ -39,28 +34,16 @@ app.post('/telegram/webhook', async (c) => {
   const message = update.message
   const text = message?.text
   if (message && text) {
-    let reply: string
     try {
-      reply = await generateReply(text)
-    } catch (err) {
-      console.error('AI reply failed:', err)
-      reply = 'Sorry, I could not generate a reply right now.'
-    }
-
-    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: message.chat.id,
-        text: reply,
+      await tasks.trigger<typeof generateTextTask>('generate-text', {
+        message: text,
+        chatId: message.chat.id,
         ...(message.message_thread_id
-          ? { message_thread_id: message.message_thread_id }
+          ? { messageThreadId: message.message_thread_id }
           : {}),
-      }),
-    })
-
-    if (!res.ok) {
-      console.error('Telegram sendMessage failed:', res.status, await res.text())
+      })
+    } catch (err) {
+      console.error('Failed to trigger generate-text task:', err)
     }
   }
 

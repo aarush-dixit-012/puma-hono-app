@@ -4,17 +4,22 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "trigger:dev": "trigger dev",
+    "trigger:deploy": "trigger deploy"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.4",
     "@neon/ai-sdk-provider": "^1.9.2",
+    "@trigger.dev/sdk": "^4.9.9",
     "ai": "^7.1.10",
     "hono": "^5.0.0"
   },
   "devDependencies": {
     "@hono/cli": "^1.0.0",
+    "@trigger.dev/build": "^4.9.9",
     "@types/node": "^26.1.1",
+    "trigger.dev": "4.9.9",
     "tsx": "^4.23.0",
     "typescript": "^7.0.2"
   }

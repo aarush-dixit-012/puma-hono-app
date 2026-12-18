@@ -30,3 +30,6 @@ lerna-debug.log*
 
 # build output
 dist/
+
+# trigger.dev local dev state
+.trigger
